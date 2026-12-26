@@ -810,7 +810,7 @@ function invoiceCard(inv, withPay){
   const payForm = (withPay && rem > 0) ? (S.payOpenId === inv.id ? `
     <form data-form="record-payment" data-id="${inv.id}" style="margin-top:12px">
       <label for="pay-amount-${inv.id}">Jumlah bayar (sisa ${fmtRp(rem)})</label>
-      <input id="pay-amount-${inv.id}" name="amount" type="number" min="1" max="${rem}" step="any" required value="${rem}">
+      <input id="pay-amount-${inv.id}" name="amount" type="number" min="1" max="${rem}" step="1" required value="${rem}">
       <div class="actions"><button type="button" class="btn small ghost" data-act="pay-full" data-amount="${rem}">Isi Lunas</button></div>
       <label for="pay-method-${inv.id}">Cara bayar</label>
       <select id="pay-method-${inv.id}" name="method">
@@ -888,7 +888,7 @@ function viewTagihanAdmin(){
     <label for="inv-title">Judul tagihan</label>
     <input id="inv-title" name="title" required placeholder="Mis. SPP November 2026">
     <label for="inv-amount">Jumlah tagihan (Rp)</label>
-    <input id="inv-amount" name="amount" type="number" min="1" step="any" required placeholder="Mis. 250000">
+    <input id="inv-amount" name="amount" type="number" min="1" step="1" required placeholder="Mis. 250000">
     <label for="inv-due">Tanggal jatuh tempo (boleh kosong)</label>
     <input id="inv-due" name="dueDate" type="date">
     <div class="msg-slot"></div>
