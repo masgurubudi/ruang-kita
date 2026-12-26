@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang KITA — Belajar Lebih Mudah, Lebih Baik</title>
+<link rel="icon" href="logo.png">
+<style>
+  :root{
+    --navy:#0a2a6b; --navy2:#0b4ea2; --blue:#0b76d1; --sky:#e8f1fc;
+    --orange:#f97316; --amber:#f59e0b; --bg:#f4f6fb; --card:#ffffff;
+    --text:#16233f; --muted:#5b6b8c; --border:#dbe3f2;
+    --ok:#0e7c3e; --okbg:#e6f4ec; --warn:#b45309; --warnbg:#fdf3e3;
+    --bad:#b91c1c; --badbg:#fdecec; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.45;}
+  .wrap{max-width:720px; margin:0 auto; padding:0 14px 40px;}
+  a{color:var(--navy2);}
+  button{font:inherit; cursor:pointer;}
+  input,select,textarea{font:inherit; font-size:16px; width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--text);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue); border-color:var(--blue);}
+  label{display:block; font-weight:600; font-size:14px; margin:12px 0 5px;}
+  .hint{font-size:13px; color:var(--muted); margin-top:4px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:10px 18px; border:none; border-radius:10px; background:var(--navy); color:#fff; font-weight:700; text-decoration:none;}
+  .btn:active{transform:scale(.99);}
+  .btn.orange{background:var(--orange);}
+  .btn.ghost{background:#fff; color:var(--navy); border:1.5px solid var(--navy);}
+  .btn.small{min-height:38px; padding:7px 13px; font-size:14px;}
+  .btn.danger{background:#fff; color:var(--bad); border:1.5px solid var(--bad);}
+  .btn.block{width:100%; margin-top:16px;}
+  .btn[disabled]{opacity:.55; cursor:not-allowed;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-top:14px; box-shadow:0 1px 3px rgba(10,42,107,.06);}
+  .card h3{font-size:17px; color:var(--navy); margin-bottom:6px;}
+  .muted{color:var(--muted); font-size:14px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .row > *{flex:1;}
+  .row .narrow{flex:0 0 auto;}
+  .chip{display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:700; border:1.5px solid;}
+  .chip.ok{background:var(--okbg); color:var(--ok); border-color:var(--ok);}
+  .chip.warn{background:var(--warnbg); color:var(--warn); border-color:var(--warn);}
+  .chip.bad{background:var(--badbg); color:var(--bad); border-color:var(--bad);}
+  .chip.info{background:var(--sky); color:var(--navy); border-color:var(--navy2);}
+  .msg{border-radius:10px; padding:11px 13px; margin-top:12px; font-size:14px; font-weight:600;}
+  .msg.err{background:var(--badbg); color:var(--bad); border:1px solid var(--bad);}
+  .msg.ok{background:var(--okbg); color:var(--ok); border:1px solid var(--ok);}
+  .msg.note{background:var(--warnbg); color:var(--warn); border:1px solid var(--amber);}
+
+  /* ---------- Layar awal ---------- */
+  .hero{background:linear-gradient(155deg,#061a45 0%,var(--navy) 45%,var(--navy2) 78%,var(--blue) 100%); color:#fff; padding:30px 20px 74px; border-radius:0 0 26px 26px;}
+  .hero .brand{display:flex; align-items:center; gap:14px;}
+  .hero .logo-box{background:#fff; border-radius:16px; padding:6px; width:76px; height:76px; flex:0 0 auto; display:flex; align-items:center; justify-content:center;}
+  .hero .logo-box img{max-width:100%; max-height:100%; object-fit:contain;}
+  .hero h1{font-size:30px; letter-spacing:.5px; line-height:1.1;}
+  .hero .tagline{font-size:15px; opacity:.92; font-style:italic;}
+  .hero h2{font-size:34px; margin-top:26px; line-height:1.15;}
+  .hero p.sub{font-size:16px; opacity:.94; margin-top:8px; max-width:520px;}
+  .hero .date{margin-top:16px; font-size:15px; opacity:.95;}
+  .hero .credit{margin-top:6px; font-size:14px;}
+  .hero .credit a{color:#fff; text-decoration:underline; font-weight:600;}
+  .modules{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:-52px 2px 0; position:relative; z-index:2;}
+  .module{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 8px; text-align:center; box-shadow:0 6px 18px rgba(10,42,107,.14);}
+  .module .ic{width:44px; height:44px; margin:0 auto 7px; border-radius:50%; background:var(--sky); display:flex; align-items:center; justify-content:center;}
+  .module .ic svg{width:23px; height:23px; stroke:var(--navy); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .module b{display:block; font-size:15px; color:var(--navy);}
+  .module span{font-size:12.5px; color:var(--muted);}
+  .roles{margin-top:22px;}
+  .roles h3{font-size:19px; color:var(--navy);}
+  .role-card{display:flex; align-items:center; gap:13px; width:100%; text-align:left; background:#fff; border:2px solid var(--border); border-radius:var(--radius); padding:15px; margin-top:11px;}
+  .role-card .ic{width:48px; height:48px; flex:0 0 auto; border-radius:13px; background:var(--sky); display:flex; align-items:center; justify-content:center;}
+  .role-card .ic svg{width:25px; height:25px; stroke:var(--navy); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .role-card b{font-size:17px; color:var(--navy); display:block;}
+  .role-card span{font-size:14px; color:var(--muted); display:block;}
+  .role-card .mark{margin-left:auto; flex:0 0 auto; font-weight:800; color:var(--muted); font-size:20px;}
+  .role-card.sel{border-color:var(--navy); box-shadow:0 0 0 2px var(--sky);}
+  .role-card.sel .mark{color:var(--ok);}
+  .role-card .sel-tag{display:none; font-size:12px; font-weight:800; color:var(--ok); text-transform:uppercase; letter-spacing:.6px;}
+  .role-card.sel .sel-tag{display:block;}
+  .foot-credit{text-align:center; margin-top:26px; font-size:14px;}
+  .foot-credit a{font-weight:600;}
+
+  /* ---------- Setelah masuk ---------- */
+  .app-head{background:linear-gradient(120deg,var(--navy),var(--navy2)); color:#fff; padding:13px 16px; display:flex; align-items:center; gap:12px;}
+  .app-head .logo-box{background:#fff; border-radius:10px; padding:3px; width:44px; height:44px; flex:0 0 auto; display:flex; align-items:center; justify-content:center;}
+  .app-head .logo-box img{max-width:100%; max-height:100%; object-fit:contain;}
+  .app-head .who b{display:block; font-size:16.5px; line-height:1.2;}
+  .app-head .who span{font-size:13px; opacity:.9;}
+  .app-head .spacer{flex:1;}
+  .btn.ganti{background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.65); min-height:40px; padding:8px 13px; font-size:14px;}
+  .credit-bar{text-align:center; font-size:13.5px; padding:7px 10px 2px;}
+  .credit-bar a{font-weight:600;}
+  .tabs{position:sticky; top:0; z-index:50; display:flex; background:#fff; border-bottom:2px solid var(--border); box-shadow:0 2px 8px rgba(10,42,107,.08); margin-top:8px;}
+  .tabs button{flex:1; background:none; border:none; border-bottom:4px solid transparent; padding:12px 2px 9px; font-size:14.5px; font-weight:600; color:var(--muted); min-height:50px;}
+  .tabs button.sel{color:var(--navy); font-weight:800; border-bottom-color:var(--orange); background:var(--sky);}
+  .page-title{font-size:24px; color:var(--navy); margin-top:18px;}
+  .page-sub{color:var(--muted); font-size:14.5px; margin-top:2px;}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:14px;}
+  .stat{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:15px;}
+  .stat .num{font-size:30px; font-weight:800; color:var(--navy); line-height:1.1;}
+  .stat .num.orange{color:var(--orange);}
+  .stat .num.red{color:var(--bad);}
+  .stat .lbl{font-size:13.5px; color:var(--muted); margin-top:3px;}
+  .stat .btn{margin-top:10px;}
+  .list-item{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 15px; margin-top:11px;}
+  .list-item .top{display:flex; align-items:flex-start; gap:10px;}
+  .list-item .top .grow{flex:1; min-width:0;}
+  .list-item b.name{font-size:16.5px; color:var(--navy);}
+  .meta{font-size:13.5px; color:var(--muted); margin-top:2px;}
+  .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:11px;}
+  .toggle-head{display:flex; align-items:center; gap:10px; width:100%; background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 15px; margin-top:14px; text-align:left;}
+  .toggle-head b{flex:1; font-size:16.5px; color:var(--navy);}
+  .toggle-head .plus{width:38px; height:38px; flex:0 0 auto; border-radius:50%; background:var(--navy); color:#fff; font-size:23px; font-weight:700; display:flex; align-items:center; justify-content:center; line-height:1;}
+  .toggle-body{background:#fff; border:1px solid var(--border); border-top:none; border-radius:0 0 var(--radius) var(--radius); padding:4px 15px 16px; margin-top:-1px;}
+  .sect-title{font-size:18px; color:var(--navy); margin:24px 0 2px;}
+  .att-row{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);}
+  .att-row:last-child{border-bottom:none;}
+  .att-row .nm{flex:1; font-weight:600; min-width:0;}
+  .att-row select{width:auto; flex:0 0 132px;}
+  .score-row{display:grid; grid-template-columns:1fr 84px; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);}
+  .score-row:last-child{border-bottom:none;}
+  .score-row .nm{font-weight:600;}
+  .note-row{padding:8px 0; border-bottom:1px solid var(--border);}
+  .note-row:last-child{border-bottom:none;}
+  .note-row .nm{font-weight:600; margin-bottom:5px;}
+  .check-list{max-height:264px; overflow-y:auto; border:1.5px solid var(--border); border-radius:10px; padding:6px 12px; margin-top:5px;}
+  .check-row{display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid var(--border); font-weight:500;}
+  .check-row:last-child{border-bottom:none;}
+  .check-row input{width:22px; height:22px; flex:0 0 auto; accent-color:var(--navy);}
+  .pick-list{border:1.5px solid var(--border); border-radius:10px; margin-top:6px; overflow:hidden;}
+  .pick-list button{display:block; width:100%; text-align:left; background:#fff; border:none; border-bottom:1px solid var(--border); padding:12px 13px; font-weight:600;}
+  .pick-list button:last-child{border-bottom:none;}
+  .pick-list button:active{background:var(--sky);}
+  .pay-hist{margin-top:10px; border-top:1px dashed var(--border); padding-top:9px;}
+  .pay-hist .ph{font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.5px;}
+  .pay-row{display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:5px 0;}
+  .child-switch{display:flex; gap:9px; flex-wrap:wrap; margin-top:10px;}
+  .child-switch button{flex:1; min-width:120px; min-height:48px; border-radius:11px; border:2px solid var(--border); background:#fff; font-weight:700; color:var(--navy); padding:9px;}
+  .child-switch button.sel{border-color:var(--navy); background:var(--sky);}
+  .child-switch button .sel-tag{display:block; font-size:11.5px; color:var(--ok); text-transform:uppercase; letter-spacing:.6px;}
+  #toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--navy); color:#fff; font-weight:700; padding:13px 20px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:.25s; z-index:100; max-width:92vw; text-align:center;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .loading{text-align:center; padding:60px 20px; color:var(--muted); font-weight:600;}
+  @media (max-width:420px){
+    .hero h1{font-size:26px;} .hero h2{font-size:29px;}
+    .module b{font-size:13.5px;} .module span{font-size:11.5px;}
+    .tabs button{font-size:13.5px;}
+    .att-row select{flex-basis:118px;}
+  }
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">Memuat Ruang KITA…</div></div>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  "apiKey": "AIzaSyAlW7-IuC-hPbVFRFwS5yo3z2SljkXzdXI",
+  "appId": "1:8915242212:web:4f00d10c2940e3bbc2b0f1",
+  "authDomain": "ruang-kita-6c4f1.firebaseapp.com",
+  "messagingSenderId": "8915242212",
+  "projectId": "ruang-kita-6c4f1",
+  "storageBucket": "ruang-kita-6c4f1.firebasestorage.app"
+};
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+
+/* ================= Keadaan aplikasi ================= */
+const S = {
+  role: "admin",            // peran terpilih di layar awal
+  user: null,               // {role, id, name, childIds?, childId?}
+  tab: "beranda",
+  admins: [], mentors: [], students: [], classes: [],
+  sessions: [], invoices: [], payments: [],
+  loaded: false, loadError: "",
+  openForm: "",             // formulir tambah yang terbuka: mentor|siswa|kelas|admin
+  editing: null,            // {type, id}
+  openSessionId: "",        // pertemuan yang sedang dibuka
+  showOldSessions: false,
+  invSearch: "", invStatus: "", invMode: "siswa", invStudentId: "",
+  payOpenId: "",
+  studentSearch: "",
+  pinAction: null,          // {adminId, kind: 'ganti-saya'|'ganti-lain'}
+  busy: false
+};
+const $app = document.getElementById("app");
+const $toast = document.getElementById("toast");
+let toastTimer = null;
+function toast(text){
+  $toast.textContent = text;
+  $toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> $toast.classList.remove("show"), 3400);
+}
+
+/* ================= Utilitas ================= */
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYS = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function pad2(n){ return String(n).padStart(2,"0"); }
+function todayYMD(d = new Date()){ return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
+function parseYMD(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));
+  if(!m) return null;
+  return { y:+m[1], mo:+m[2], d:+m[3] };
+}
+function fmtDateLong(ymd){
+  const p = parseYMD(ymd); if(!p) return "-";
+  const dt = new Date(p.y, p.mo-1, p.d);
+  return DAYS[dt.getDay()]+", "+p.d+" "+MONTHS[p.mo-1]+" "+p.y;
+}
+function fmtDateShort(ymd){
+  const p = parseYMD(ymd); if(!p) return "-";
+  return p.d+" "+MONTHS[p.mo-1]+" "+p.y;
+}
+function fmtRp(n){
+  return "Rp" + Math.round(Number(n)||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+function normalizePhone(raw){
+  let d = String(raw||"").replace(/\D/g,"");
+  if(d.startsWith("62")) d = "0" + d.slice(2);
+  else if(d.startsWith("8")) d = "0" + d;
+  return d;
+}
+function parentPinOf(student){
+  const d = normalizePhone(student && student.parentPhone);
+  return d.length >= 4 ? d.slice(-4) : "";
+}
+function mentorPinOf(mentor){
+  const p = parseYMD(mentor && mentor.birthDate);
+  if(!p) return "";
+  return pad2(p.d) + pad2(p.mo) + pad2(p.y % 100);
+}
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+}
+function randSalt(){
+  const a = new Uint8Array(16); crypto.getRandomValues(a);
+  return [...a].map(b => b.toString(16).padStart(2,"0")).join("");
+}
+const byName = (a,b) => String(a.name||"").localeCompare(String(b.name||""), "id");
+const studentName = id => (S.students.find(s=>s.id===id)||{}).name || "(siswa terhapus)";
+const mentorName  = id => (S.mentors.find(m=>m.id===id)||{}).name || "(mentor terhapus)";
+const className   = id => (S.classes.find(c=>c.id===id)||{}).name || "(kelas terhapus)";
+const activeStudents = () => S.students.filter(s=>s.active!==false).sort(byName);
+const activeMentors  = () => S.mentors.filter(m=>m.active!==false).sort(byName);
+const activeAdmins   = () => S.admins.filter(a=>a.active!==false).sort(byName);
+
+/* ================= Akses Firestore ================= */
+async function fetchColl(name){
+  const snap = await getDocs(collection(db, name));
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+async function loadLoginData(){
+  const [admins, mentors, students] = await Promise.all([
+    fetchColl("admins"), fetchColl("mentors"), fetchColl("students")
+  ]);
+  S.admins = admins; S.mentors = mentors; S.students = students;
+}
+async function loadAppData(){
+  const jobs = [fetchColl("classes"), fetchColl("sessions")];
+  if(S.user && S.user.role !== "mentor"){
+    jobs.push(fetchColl("invoices"), fetchColl("payments"));
+  }
+  const [classes, sessions, invoices, payments] = await Promise.all(jobs);
+  S.classes = classes; S.sessions = sessions;
+  if(invoices) S.invoices = invoices;
+  if(payments) S.payments = payments;
+}
+async function refresh(names){
+  for(const n of names){ S[n] = await fetchColl(n); }
+}
+function dbErrorText(err){
+  const code = (err && err.code) || "";
+  if(code.includes("permission-denied")){
+    return "Database menolak akses. Pastikan database Firestore sudah dibuat dan aturan (Rules) sudah ditempel, lalu muat ulang halaman ini.";
+  }
+  if(code.includes("unavailable") || code.includes("network")){
+    return "Tidak bisa tersambung ke database. Periksa koneksi internet, lalu coba lagi.";
+  }
+  return "Terjadi kesalahan saat mengakses database. Coba lagi sebentar lagi.";
+}
+async function guard(fn){
+  if(S.busy) return;
+  S.busy = true;
+  try{ await fn(); }
+  catch(err){ console.error(err); toast(dbErrorText(err)); }
+  finally{ S.busy = false; }
+}
+
+/* ================= Ikon garis ================= */
+const ICONS = {
+  absensi:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9 14 2 2 4-4"/></svg>',
+  laporan:'<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>',
+  tagihan:'<svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>',
+  admin:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+  mentor:'<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  ortu:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.4.3 4.2 1.8 4.9 4.3"/></svg>'
+};
+
+/* ================= Layar awal & masuk ================= */
+function renderWelcome(){
+  const today = fmtDateLong(todayYMD());
+  const role = S.role;
+  $app.innerHTML = `
+  <div class="hero">
+    <div class="brand">
+      <div class="logo-box"><img src="logo.png" alt="Logo Ruang KITA"></div>
+      <div>
+        <h1>Ruang KITA</h1>
+        <div class="tagline">Belajar Lebih Mudah, Lebih Baik</div>
+      </div>
+    </div>
+    <h2>Selamat datang.</h2>
+    <p class="sub">Absensi, laporan pertemuan, dan tagihan — semuanya terpantau rapi dalam satu tempat.</p>
+    <div class="date">${esc(today)}</div>
+    <div class="credit"><a href="https://rasa.web.id" target="_blank" rel="noopener">Design by rasa.web.id</a></div>
+  </div>
+  <div class="wrap">
+    <div class="modules">
+      <div class="module"><div class="ic">${ICONS.absensi}</div><b>Absensi</b><span>Siswa &amp; mentor</span></div>
+      <div class="module"><div class="ic">${ICONS.laporan}</div><b>Laporan</b><span>Tiap pertemuan</span></div>
+      <div class="module"><div class="ic">${ICONS.tagihan}</div><b>Tagihan</b><span>Status pembayaran</span></div>
+    </div>
+    ${S.loadError ? `<div class="msg err">${esc(S.loadError)}</div>` : ""}
+    <div class="roles">
+      <h3>Masuk sebagai</h3>
+      <p class="muted">Pilih peran Anda untuk melanjutkan.</p>
+      ${roleCard("admin","Admin / Pengelola","Kelola data siswa &amp; mentor, pertemuan, absensi, dan tagihan.",ICONS.admin)}
+      ${roleCard("mentor","Mentor","Isi absensi dan laporan pertemuan untuk kelas yang Anda ampu.",ICONS.mentor)}
+      ${roleCard("ortu","Orangtua","Pantau kehadiran, laporan belajar, dan tagihan anak Anda.",ICONS.ortu)}
+    </div>
+    <div id="login-area">${loginFormHtml(role)}</div>
+    <div class="foot-credit"><a href="https://rasa.web.id" target="_blank" rel="noopener">Design by rasa.web.id</a></div>
+  </div>`;
+}
+function roleCard(role, title, desc, icon){
+  const sel = S.role === role;
+  return `<button type="button" class="role-card ${sel?"sel":""}" data-act="role" data-role="${role}" aria-pressed="${sel}">
+    <span class="ic">${icon}</span>
+    <span><b>${title}</b><span>${desc}</span><span class="sel-tag">Terpilih</span></span>
+    <span class="mark">${sel ? "✓" : "›"}</span>
+  </button>`;
+}
+function loginFormHtml(role){
+  if(!S.loaded){
+    if(S.loadError){
+      return `<div class="card">
+        <h3>Belum bisa tersambung ke database</h3>
+        <p class="muted">${esc(S.loadError)}</p>
+        <button type="button" class="btn block" onclick="location.reload()">Muat Ulang Halaman</button>
+      </div>`;
+    }
+    return `<div class="card"><p class="muted">Menyiapkan data masuk…</p></div>`;
+  }
+  if(role === "admin"){
+    if(S.admins.length === 0){
+      return `<form class="card" data-form="first-admin">
+        <h3>Buat Admin pertama</h3>
+        <p class="muted">Belum ada Admin terdaftar. Buat akun Admin pertama untuk mulai mengelola Ruang KITA. PIN ini dipakai setiap kali masuk, jadi ingat baik-baik.</p>
+        <label for="fa-name">Nama Admin</label>
+        <input id="fa-name" name="name" required autocomplete="name" placeholder="Nama pengelola">
+        <label for="fa-pin">Buat PIN</label>
+        <input id="fa-pin" name="pin" type="password" inputmode="numeric" required minlength="4" placeholder="Minimal 4 angka">
+        <label for="fa-pin2">Ulangi PIN</label>
+        <input id="fa-pin2" name="pin2" type="password" inputmode="numeric" required minlength="4" placeholder="Ketik ulang PIN yang sama">
+        <div class="msg-slot"></div>
+        <button class="btn block" type="submit">Buat Admin &amp; Masuk</button>
+      </form>`;
+    }
+    const opts = activeAdmins().map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");
+    return `<form class="card" data-form="login-admin">
+      <label for="la-name" style="margin-top:0">Nama Admin</label>
+      <select id="la-name" name="adminId" required>${opts || '<option value="">Tidak ada Admin aktif</option>'}</select>
+      <p class="hint">Setiap Admin punya PIN sendiri. Masuk dengan nama dan PIN Anda.</p>
+      <label for="la-pin">PIN Admin</label>
+      <input id="la-pin" name="pin" type="password" inputmode="numeric" required placeholder="PIN Anda">
+      <div class="msg-slot"></div>
+      <button class="btn block" type="submit">Masuk Aplikasi →</button>
+    </form>`;
+  }
+  if(role === "mentor"){
+    const opts = activeMentors().map(m=>`<option value="${m.id}">${esc(m.name)}${m.subject ? " — "+esc(m.subject) : ""}</option>`).join("");
+    return `<form class="card" data-form="login-mentor">
+      <label for="lm-name" style="margin-top:0">Nama Mentor</label>
+      <select id="lm-name" name="mentorId" required>${opts || '<option value="">Belum ada mentor terdaftar</option>'}</select>
+      <label for="lm-pin">PIN Mentor</label>
+      <input id="lm-pin" name="pin" type="password" inputmode="numeric" required placeholder="PIN Anda">
+      <div class="msg-slot"></div>
+      <button class="btn block" type="submit">Masuk Aplikasi →</button>
+    </form>`;
+  }
+  const opts = activeStudents().map(s=>`<option value="${s.id}">${esc(s.name)}${s.classLabel ? " — "+esc(s.classLabel) : ""}</option>`).join("");
+  return `<form class="card" data-form="login-ortu">
+    <label for="lo-name" style="margin-top:0">Nama anak</label>
+    <select id="lo-name" name="studentId" required>${opts || '<option value="">Belum ada siswa terdaftar</option>'}</select>
+    <label for="lo-pin">PIN Orangtua</label>
+    <input id="lo-pin" name="pin" type="password" inputmode="numeric" required placeholder="PIN Anda">
+    <div class="msg-slot"></div>
+    <button class="btn block" type="submit">Masuk Aplikasi →</button>
+  </form>`;
+}
+function formMsg(form, text, ok){
+  const slot = form.querySelector(".msg-slot");
+  if(slot) slot.innerHTML = text ? `<div class="msg ${ok?"ok":"err"}">${esc(text)}</div>` : "";
+}
+async function enterApp(){
+  await loadAppData();
+  S.tab = S.user.role === "mentor" ? "pertemuan" : "beranda";
+  S.openSessionId = ""; S.showOldSessions = false;
+  S.invSearch = ""; S.invStatus = ""; S.payOpenId = "";
+  renderApp();
+  window.scrollTo(0,0);
+}
+function logout(){
+  S.user = null; S.openSessionId = ""; S.editing = null; S.openForm = "";
+  renderWelcome();
+  window.scrollTo(0,0);
+}
+
+async function handleFirstAdmin(form){
+  const fd = new FormData(form);
+  const name = String(fd.get("name")||"").trim();
+  const pin = String(fd.get("pin")||"");
+  const pin2 = String(fd.get("pin2")||"");
+  if(!name) return formMsg(form, "Nama Admin wajib diisi.");
+  if(pin.length < 4) return formMsg(form, "PIN minimal 4 angka.");
+  if(pin !== pin2) return formMsg(form, "PIN dan ulangannya tidak sama. Periksa lagi.");
+  await guard(async () => {
+    const salt = randSalt();
+    const pinHash = await sha256Hex(salt + ":" + pin);
+    const ref = await addDoc(collection(db,"admins"), {
+      name, pinHash, salt, active: true, createdAt: serverTimestamp()
+    });
+    await refresh(["admins"]);
+    S.user = { role:"admin", id: ref.id, name };
+    toast("Admin pertama dibuat. Selamat datang, " + name + ".");
+    await enterApp();
+  });
+}
+async function handleLoginAdmin(form){
+  const fd = new FormData(form);
+  const admin = S.admins.find(a => a.id === fd.get("adminId"));
+  const pin = String(fd.get("pin")||"");
+  if(!admin) return formMsg(form, "Pilih nama Admin terlebih dahulu.");
+  if(admin.active === false) return formMsg(form, "Akun Admin ini sedang dinonaktifkan.");
+  const hash = await sha256Hex(admin.salt + ":" + pin);
+  if(hash !== admin.pinHash) return formMsg(form, "PIN salah. Periksa PIN Anda lalu coba lagi.");
+  await guard(async () => {
+    S.user = { role:"admin", id: admin.id, name: admin.name };
+    await enterApp();
+  });
+}
+async function handleLoginMentor(form){
+  const fd = new FormData(form);
+  const mentor = S.mentors.find(m => m.id === fd.get("mentorId"));
+  const pin = String(fd.get("pin")||"").trim();
+  if(!mentor) return formMsg(form, "Pilih nama Mentor terlebih dahulu.");
+  const expected = mentorPinOf(mentor);
+  if(!expected) return formMsg(form, "PIN Anda belum aktif. Hubungi Admin untuk melengkapi data Anda.");
+  if(pin !== expected) return formMsg(form, "PIN salah. Periksa PIN Anda lalu coba lagi.");
+  await guard(async () => {
+    S.user = { role:"mentor", id: mentor.id, name: mentor.name };
+    await enterApp();
+  });
+}
+async function handleLoginOrtu(form){
+  const fd = new FormData(form);
+  const child = S.students.find(s => s.id === fd.get("studentId"));
+  const pin = String(fd.get("pin")||"").trim();
+  if(!child) return formMsg(form, "Pilih nama anak terlebih dahulu.");
+  const expected = parentPinOf(child);
+  if(!expected) return formMsg(form, "PIN Anda belum aktif. Hubungi Admin untuk melengkapi data Anda.");
+  if(pin !== expected) return formMsg(form, "PIN salah. Periksa PIN Anda lalu coba lagi.");
+  const key = normalizePhone(child.parentPhone);
+  const siblings = activeStudents().filter(s => normalizePhone(s.parentPhone) === key);
+  await guard(async () => {
+    S.user = {
+      role:"ortu", id: child.id, name: child.parentName || "Orangtua",
+      childIds: siblings.map(s=>s.id), childId: child.id
+    };
+    await enterApp();
+  });
+}
+
+/* ================= Kerangka aplikasi ================= */
+const TABS = {
+  admin:  [["beranda","Beranda"],["pertemuan","Pertemuan"],["tagihan","Tagihan"],["data","Data"]],
+  mentor: [["pertemuan","Pertemuan Saya"]],
+  ortu:   [["beranda","Beranda"],["kehadiran","Kehadiran"],["laporan","Laporan"],["tagihan","Tagihan"]]
+};
+const ROLE_LABEL = { admin:"Admin / Pengelola", mentor:"Mentor", ortu:"Orangtua" };
+function renderApp(){
+  const u = S.user;
+  const tabs = TABS[u.role].map(([key,label]) =>
+    `<button type="button" data-act="tab" data-tab="${key}" class="${S.tab===key?"sel":""}" aria-pressed="${S.tab===key}">${label}</button>`
+  ).join("");
+  let content = "";
+  if(u.role === "admin"){
+    if(S.tab==="beranda") content = viewBerandaAdmin();
+    else if(S.tab==="pertemuan") content = viewPertemuan();
+    else if(S.tab==="tagihan") content = viewTagihanAdmin();
+    else if(S.tab==="data") content = viewData();
+  } else if(u.role === "mentor"){
+    content = viewPertemuan();
+  } else {
+    if(S.tab==="beranda") content = viewOrtuBeranda();
+    else if(S.tab==="kehadiran") content = viewOrtuKehadiran();
+    else if(S.tab==="laporan") content = viewOrtuLaporan();
+    else if(S.tab==="tagihan") content = viewOrtuTagihan();
+  }
+  $app.innerHTML = `
+  <div class="app-head">
+    <div class="logo-box"><img src="logo.png" alt="Logo Ruang KITA"></div>
+    <div class="who"><b>${esc(u.name)}</b><span>${esc(ROLE_LABEL[u.role])} · Ruang KITA</span></div>
+    <div class="spacer"></div>
+    <button type="button" class="btn ganti" data-act="logout">⇄ Ganti Peran</button>
+  </div>
+  <div class="credit-bar"><a href="https://rasa.web.id" target="_blank" rel="noopener">Design by rasa.web.id</a></div>
+  <nav class="tabs" aria-label="Menu utama">${tabs}</nav>
+  <div class="wrap">${content}</div>`;
+}
+function childSwitcherHtml(){
+  const u = S.user;
+  if(!u.childIds || u.childIds.length < 2) return "";
+  const btns = u.childIds.map(id => {
+    const s = S.students.find(x=>x.id===id);
+    const sel = u.childId === id;
+    return `<button type="button" data-act="switch-child" data-id="${id}" class="${sel?"sel":""}" aria-pressed="${sel}">${esc(s ? s.name : "")}${sel ? '<span class="sel-tag">Sedang dilihat</span>' : ""}</button>`;
+  }).join("");
+  return `<div class="card"><h3>Anak Anda — ketuk nama untuk berpindah</h3><div class="child-switch">${btns}</div></div>`;
+}
+
+/* ================= Beranda Admin ================= */
+function invoicePaid(inv){
+  return S.payments.filter(p=>p.invoiceId===inv.id).reduce((t,p)=>t+(Number(p.amount)||0),0);
+}
+function invoiceRemaining(inv){ return Math.max(0, (Number(inv.amount)||0) - invoicePaid(inv)); }
+function invoiceStatus(inv){
+  const paid = invoicePaid(inv), total = Number(inv.amount)||0;
+  if(paid >= total && total > 0) return "Lunas";
+  if(paid > 0) return "Sebagian";
+  return "Belum Bayar";
+}
+function statusChip(status){
+  const cls = status==="Lunas" ? "ok" : status==="Sebagian" ? "warn" : "bad";
+  return `<span class="chip ${cls}">${esc(status)}</span>`;
+}
+function reportFilled(sess){
+  return !!(sess.report && String(sess.report.material||"").trim());
+}
+function attendanceComplete(sess){
+  const cls = S.classes.find(c=>c.id===sess.classId);
+  const members = (cls && cls.memberIds) || [];
+  if(members.length === 0) return true;
+  const att = sess.studentAttendance || {};
+  return members.every(id => !!att[id]);
+}
+function viewBerandaAdmin(){
+  const today = todayYMD();
+  const todaySessions = S.sessions.filter(s=>s.date===today)
+    .sort((a,b)=>String(a.startTime||"").localeCompare(String(b.startTime||"")));
+  const tunggakan = S.invoices.reduce((t,inv)=>t+invoiceRemaining(inv),0);
+  const belumLunas = S.invoices.filter(inv=>invoiceStatus(inv)!=="Lunas").length;
+  const open = S.sessions.filter(s=>!s.locked);
+  const attBelum = open.filter(s=>!attendanceComplete(s)).length;
+  const repBelum = open.filter(s=>!reportFilled(s)).length;
+  const agenda = todaySessions.length ? todaySessions.map(s=>`
+    <div class="list-item">
+      <div class="top"><div class="grow">
+        <b class="name">${esc(className(s.classId))}</b>
+        <div class="meta">${esc(s.startTime||"")}–${esc(s.endTime||"")} · Mentor ${esc(mentorName(s.mentorId))}${s.topic ? " · "+esc(s.topic) : ""}</div>
+      </div>${s.locked ? '<span class="chip info">Terkunci</span>' : '<span class="chip warn">Belum dikunci</span>'}</div>
+      <div class="actions"><button type="button" class="btn small ghost" data-act="open-session" data-id="${s.id}">Buka pertemuan</button></div>
+    </div>`).join("")
+    : `<div class="card"><p class="muted">Tidak ada pertemuan terjadwal hari ini. Buat pertemuan baru di menu Pertemuan.</p></div>`;
+  return `
+  <h2 class="page-title">Beranda Admin</h2>
+  <p class="page-sub">${esc(fmtDateLong(today))}</p>
+  <div class="stats">
+    <div class="stat"><div class="num">${todaySessions.length}</div><div class="lbl">Pertemuan hari ini</div>
+      <button type="button" class="btn small ghost" data-act="tab" data-tab="pertemuan">Lihat pertemuan</button></div>
+    <div class="stat"><div class="num">${activeStudents().length}</div><div class="lbl">Siswa aktif · ${activeMentors().length} mentor · ${S.classes.length} kelas</div>
+      <button type="button" class="btn small ghost" data-act="tab" data-tab="data">Lihat data</button></div>
+    <div class="stat"><div class="num red">${fmtRp(tunggakan)}</div><div class="lbl">Total tunggakan dari ${belumLunas} tagihan belum lunas</div>
+      <button type="button" class="btn small ghost" data-act="tab" data-tab="tagihan">Lihat tagihan</button></div>
+    <div class="stat"><div class="num orange">${attBelum + repBelum}</div><div class="lbl">Perlu dilengkapi: ${attBelum} absensi, ${repBelum} laporan</div>
+      <button type="button" class="btn small ghost" data-act="tab" data-tab="pertemuan">Lengkapi sekarang</button></div>
+  </div>
+  <h3 class="sect-title">Agenda hari ini</h3>
+  ${agenda}`;
+}
+
+/* ================= Pertemuan (Admin & Mentor) ================= */
+function visibleClasses(){
+  if(S.user.role === "mentor") return S.classes.filter(c=>c.mentorId===S.user.id);
+  return S.classes;
+}
+function visibleSessions(){
+  const ids = new Set(visibleClasses().map(c=>c.id));
+  return S.sessions.filter(s=>ids.has(s.classId));
+}
+function sessionMoment(sess){
+  const t = sess.endTime || sess.startTime || "23:59";
+  const dt = new Date(sess.date + "T" + t + ":00");
+  return isNaN(dt) ? null : dt;
+}
+function within24h(sess){
+  if(!sess.locked) return true;
+  const dt = sessionMoment(sess);
+  if(!dt) return true;
+  return dt.getTime() >= Date.now() - 24*60*60*1000;
+}
+function sessionSortDesc(a,b){
+  const ka = (a.date||"") + " " + (a.startTime||"");
+  const kb = (b.date||"") + " " + (b.startTime||"");
+  return kb.localeCompare(ka);
+}
+function viewPertemuan(){
+  if(S.openSessionId){
+    const sess = S.sessions.find(s=>s.id===S.openSessionId);
+    if(sess) return viewSessionDetail(sess);
+    S.openSessionId = "";
+  }
+  const classes = visibleClasses().slice().sort(byName);
+  const all = visibleSessions().slice().sort(sessionSortDesc);
+  const recent = all.filter(within24h);
+  const shown = S.showOldSessions ? all : recent;
+  const oldCount = all.length - recent.length;
+  const classOpts = classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  const items = shown.length ? shown.map(s=>sessionListItem(s)).join("")
+    : `<div class="card"><p class="muted">${all.length ? "Tidak ada pertemuan dalam 24 jam terakhir." : "Belum ada pertemuan. Buat pertemuan baru di atas."}</p></div>`;
+  return `
+  <h2 class="page-title">${S.user.role==="mentor" ? "Pertemuan Saya" : "Pertemuan"}</h2>
+  <p class="page-sub">${S.user.role==="mentor" ? "Kelas yang Anda ampu." : "Semua kelas."}</p>
+  <form class="card" data-form="create-session">
+    <h3>Buat Pertemuan Baru</h3>
+    <label for="cs-class">Kelas</label>
+    <select id="cs-class" name="classId" required>${classOpts || '<option value="">Belum ada kelas</option>'}</select>
+    <div class="row">
+      <div><label for="cs-date">Tanggal</label><input id="cs-date" name="date" type="date" required value="${todayYMD()}"></div>
+    </div>
+    <div class="row">
+      <div><label for="cs-start">Jam mulai</label><input id="cs-start" name="startTime" type="time" required></div>
+      <div><label for="cs-end">Jam selesai</label><input id="cs-end" name="endTime" type="time" required></div>
+    </div>
+    <label for="cs-topic">Topik / materi rencana (boleh kosong)</label>
+    <input id="cs-topic" name="topic" placeholder="Mis. Aljabar dasar">
+    <div class="msg-slot"></div>
+    <button class="btn block" type="submit">Buat Pertemuan</button>
+  </form>
+  <h3 class="sect-title">Daftar Pertemuan</h3>
+  ${S.showOldSessions
+    ? `<p class="muted">Menampilkan semua pertemuan (${all.length} pertemuan).</p>
+       <div class="actions"><button type="button" class="btn small ghost" data-act="sessions-recent">Kembali ke 24 jam terakhir</button></div>`
+    : `<p class="muted">Hanya pertemuan dalam 24 jam terakhir yang ditampilkan di sini — ${recent.length} dari ${all.length} pertemuan.</p>
+       ${oldCount > 0 ? `<div class="actions"><button type="button" class="btn small ghost" data-act="sessions-old">Lihat pertemuan lama (${oldCount} pertemuan)</button></div>` : ""}`}
+  ${items}`;
+}
+function sessionListItem(s){
+  const attOk = attendanceComplete(s), repOk = reportFilled(s);
+  return `<div class="list-item">
+    <div class="top"><div class="grow">
+      <b class="name">${esc(className(s.classId))}</b>
+      <div class="meta">${esc(fmtDateLong(s.date))} · ${esc(s.startTime||"")}–${esc(s.endTime||"")}</div>
+      <div class="meta">Mentor ${esc(mentorName(s.mentorId))}${s.topic ? " · "+esc(s.topic) : ""}</div>
+      <div class="meta">Absensi: <b>${attOk ? "lengkap" : "belum lengkap"}</b> · Laporan: <b>${repOk ? "sudah diisi" : "belum diisi"}</b></div>
+    </div>${s.locked ? '<span class="chip info">Terkunci</span>' : '<span class="chip warn">Belum dikunci</span>'}</div>
+    <div class="actions"><button type="button" class="btn small" data-act="open-session" data-id="${s.id}">${s.locked ? "Lihat" : "Isi pertemuan"}</button></div>
+  </div>`;
+}
+function viewSessionDetail(sess){
+  const cls = S.classes.find(c=>c.id===sess.classId);
+  const members = ((cls && cls.memberIds) || [])
+    .map(id=>S.students.find(s=>s.id===id)).filter(Boolean).sort(byName);
+  const locked = !!sess.locked;
+  const att = sess.studentAttendance || {};
+  const rep = sess.report || {};
+  const scores = rep.scores || {}, notes = rep.notes || {};
+  const dis = locked ? "disabled" : "";
+  const attRows = members.length ? members.map(st=>`
+    <div class="att-row">
+      <span class="nm">${esc(st.name)}</span>
+      <select name="att-${st.id}" ${dis} aria-label="Kehadiran ${esc(st.name)}">
+        <option value="" ${!att[st.id]?"selected":""}>— pilih —</option>
+        ${["Hadir","Sakit","Izin","Alpa"].map(v=>`<option value="${v}" ${att[st.id]===v?"selected":""}>${v}</option>`).join("")}
+      </select>
+    </div>`).join("")
+    : `<p class="muted">Kelas ini belum punya anggota siswa.</p>`;
+  const substituteOpts = activeMentors().filter(m=>m.id!==sess.mentorId)
+    .map(m=>`<option value="${m.id}" ${sess.substituteMentorId===m.id?"selected":""}>${esc(m.name)}</option>`).join("");
+  const scoreRows = members.map(st=>`
+    <div class="score-row">
+      <span class="nm">${esc(st.name)}</span>
+      <input name="score-${st.id}" inputmode="decimal" placeholder="Nilai" value="${esc(scores[st.id] ?? "")}" ${dis} aria-label="Nilai ${esc(st.name)}">
+    </div>`).join("");
+  const noteRows = members.map(st=>`
+    <div class="note-row">
+      <div class="nm">${esc(st.name)}</div>
+      <input name="note-${st.id}" placeholder="Catatan untuk siswa ini (boleh kosong)" value="${esc(notes[st.id] ?? "")}" ${dis}>
+    </div>`).join("");
+  return `
+  <div class="actions" style="margin-top:16px"><button type="button" class="btn small ghost" data-act="close-session">← Kembali ke Daftar Pertemuan</button></div>
+  <h2 class="page-title">${esc(className(sess.classId))}</h2>
+  <p class="page-sub">${esc(fmtDateLong(sess.date))} · ${esc(sess.startTime||"")}–${esc(sess.endTime||"")} · Mentor ${esc(mentorName(sess.mentorId))}</p>
+  ${locked ? `<div class="msg note">Pertemuan ini sudah dikunci dan hanya bisa dilihat.${S.user.role==="admin" ? " Admin dapat membuka kuncinya kembali." : ""}</div>` : ""}
+  <form data-form="session-detail" data-id="${sess.id}">
+    <div class="card">
+      <h3>Absensi Siswa</h3>
+      ${locked ? "" : `<div class="actions"><button type="button" class="btn small ghost" data-act="all-present">Semua Hadir</button></div>`}
+      ${attRows}
+    </div>
+    <div class="card">
+      <h3>Absensi Mentor Pengajar</h3>
+      <label for="sd-mentor-status">Kehadiran mentor (${esc(mentorName(sess.mentorId))})</label>
+      <select id="sd-mentor-status" name="mentorStatus" ${dis} data-change="mentor-status">
+        ${["Hadir","Tidak Hadir","Digantikan"].map(v=>`<option value="${v}" ${sess.mentorStatus===v?"selected":""}>${v}</option>`).join("")}
+      </select>
+      <div id="substitute-wrap" style="display:${sess.mentorStatus==="Digantikan" ? "block" : "none"}">
+        <label for="sd-substitute">Digantikan oleh</label>
+        <select id="sd-substitute" name="substituteMentorId" ${dis}>
+          <option value="">— pilih mentor pengganti —</option>${substituteOpts}
+        </select>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Laporan Pertemuan (teks)</h3>
+      <label for="sd-topic">Topik</label>
+      <input id="sd-topic" name="topic" value="${esc(sess.topic||"")}" ${dis} placeholder="Topik pertemuan">
+      <label for="sd-material">Materi yang diajarkan</label>
+      <textarea id="sd-material" name="material" rows="3" ${dis} placeholder="Materi hari ini">${esc(rep.material||"")}</textarea>
+      <label for="sd-achievement">Capaian pembelajaran</label>
+      <textarea id="sd-achievement" name="achievement" rows="2" ${dis} placeholder="Yang sudah dicapai siswa">${esc(rep.achievement||"")}</textarea>
+      <label for="sd-homework">PR / tugas rumah</label>
+      <textarea id="sd-homework" name="homework" rows="2" ${dis} placeholder="PR untuk pertemuan berikutnya">${esc(rep.homework||"")}</textarea>
+      <label for="sd-obstacles">Kendala</label>
+      <textarea id="sd-obstacles" name="obstacles" rows="2" ${dis} placeholder="Kendala yang ditemui (boleh kosong)">${esc(rep.obstacles||"")}</textarea>
+      <label for="sd-parent-note">Catatan untuk orangtua</label>
+      <textarea id="sd-parent-note" name="parentNote" rows="2" ${dis} placeholder="Pesan untuk orangtua (boleh kosong)">${esc(rep.parentNote||"")}</textarea>
+    </div>
+    ${members.length ? `<div class="card"><h3>Nilai per Siswa</h3>${scoreRows}</div>
+    <div class="card"><h3>Catatan per Siswa</h3>${noteRows}</div>` : ""}
+    <div class="msg-slot"></div>
+    ${locked
+      ? (S.user.role==="admin" ? `<button type="button" class="btn block ghost" data-act="unlock-session" data-id="${sess.id}">Buka Kunci Pertemuan</button>` : "")
+      : `<button class="btn block" type="submit">Simpan Pertemuan</button>
+         <button type="button" class="btn block orange" data-act="lock-session" data-id="${sess.id}">Simpan &amp; Kunci Pertemuan</button>`}
+  </form>`;
+}
+async function saveSessionFromForm(form, lock){
+  const sess = S.sessions.find(s=>s.id===form.dataset.id);
+  if(!sess) return;
+  const fd = new FormData(form);
+  const cls = S.classes.find(c=>c.id===sess.classId);
+  const members = (cls && cls.memberIds) || [];
+  const attendance = {}, scores = {}, notes = {};
+  for(const id of members){
+    const a = String(fd.get("att-"+id) || "");
+    if(a) attendance[id] = a;
+    const sc = String(fd.get("score-"+id) || "").trim();
+    if(sc) scores[id] = sc;
+    const nt = String(fd.get("note-"+id) || "").trim();
+    if(nt) notes[id] = nt;
+  }
+  const mentorStatus = String(fd.get("mentorStatus") || "Hadir");
+  const data = {
+    topic: String(fd.get("topic") || "").trim(),
+    mentorStatus,
+    substituteMentorId: mentorStatus === "Digantikan" ? String(fd.get("substituteMentorId") || "") : "",
+    studentAttendance: attendance,
+    report: {
+      material: String(fd.get("material") || "").trim(),
+      achievement: String(fd.get("achievement") || "").trim(),
+      homework: String(fd.get("homework") || "").trim(),
+      obstacles: String(fd.get("obstacles") || "").trim(),
+      parentNote: String(fd.get("parentNote") || "").trim(),
+      scores, notes
+    },
+    locked: lock ? true : !!sess.locked
+  };
+  await guard(async () => {
+    await updateDoc(doc(db,"sessions",sess.id), data);
+    await refresh(["sessions"]);
+    toast(lock ? "Pertemuan disimpan dan dikunci." : "Pertemuan disimpan.");
+    if(lock) S.openSessionId = "";
+    renderApp();
+  });
+}
+
+/* ================= Tagihan (Admin) ================= */
+function latestPayment(){
+  if(!S.payments.length) return null;
+  return S.payments.slice().sort((a,b)=>{
+    const ka = (a.date||"") + " " + (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0);
+    const kb = (b.date||"") + " " + (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0);
+    return kb.localeCompare(ka);
+  })[0];
+}
+function invoiceCard(inv, withPay){
+  const paid = invoicePaid(inv), rem = invoiceRemaining(inv), status = invoiceStatus(inv);
+  const hist = S.payments.filter(p=>p.invoiceId===inv.id)
+    .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  const histHtml = hist.length ? `<div class="pay-hist"><div class="ph">Riwayat pembayaran</div>${
+    hist.map(p=>`<div class="pay-row"><span>${esc(fmtDateShort(p.date))} · ${esc(p.method)}${p.note ? " · "+esc(p.note) : ""}</span><b>${fmtRp(p.amount)}</b></div>`).join("")
+  }</div>` : `<div class="pay-hist"><div class="ph">Riwayat pembayaran</div><p class="muted">Belum ada pembayaran.</p></div>`;
+  const payForm = (withPay && rem > 0) ? (S.payOpenId === inv.id ? `
+    <form data-form="record-payment" data-id="${inv.id}" style="margin-top:12px">
+      <label for="pay-amount-${inv.id}">Jumlah bayar (sisa ${fmtRp(rem)})</label>
+      <input id="pay-amount-${inv.id}" name="amount" type="number" min="1" max="${rem}" step="any" required value="${rem}">
+      <div class="actions"><button type="button" class="btn small ghost" data-act="pay-full" data-amount="${rem}">Isi Lunas</button></div>
+      <label for="pay-method-${inv.id}">Cara bayar</label>
+      <select id="pay-method-${inv.id}" name="method">
+        <option value="Tunai">Tunai</option>
+        <option value="Transfer">Transfer</option>
+      </select>
+      <label for="pay-date-${inv.id}">Tanggal bayar</label>
+      <input id="pay-date-${inv.id}" name="date" type="date" required value="${todayYMD()}">
+      <label for="pay-note-${inv.id}">Catatan (boleh kosong)</label>
+      <input id="pay-note-${inv.id}" name="note" placeholder="Mis. cicilan pertama">
+      <div class="msg-slot"></div>
+      <div class="actions">
+        <button class="btn small" type="submit">Simpan Pembayaran</button>
+        <button type="button" class="btn small ghost" data-act="pay-close">Batal</button>
+      </div>
+    </form>` : `<div class="actions"><button type="button" class="btn small" data-act="pay-open" data-id="${inv.id}">Catat Pembayaran</button></div>`) : "";
+  return `<div class="list-item">
+    <div class="top"><div class="grow">
+      <b class="name">${esc(studentName(inv.studentId))}</b>
+      <div class="meta">${esc(inv.title)}${inv.dueDate ? " · jatuh tempo "+esc(fmtDateShort(inv.dueDate)) : ""}</div>
+      <div class="meta">Tagihan <b>${fmtRp(inv.amount)}</b> · Terbayar <b>${fmtRp(paid)}</b> · Sisa <b>${fmtRp(rem)}</b></div>
+    </div>${statusChip(status)}</div>
+    ${histHtml}
+    ${payForm}
+  </div>`;
+}
+function viewTagihanAdmin(){
+  const searching = !!(S.invSearch.trim() || S.invStatus);
+  let listHtml = "", noteHtml = "";
+  if(searching){
+    const q = S.invSearch.trim().toLowerCase();
+    const list = S.invoices.filter(inv =>
+      (!q || studentName(inv.studentId).toLowerCase().includes(q)) &&
+      (!S.invStatus || invoiceStatus(inv) === S.invStatus)
+    ).sort((a,b)=>String(b.createdAt && b.createdAt.seconds || 0).localeCompare(String(a.createdAt && a.createdAt.seconds || 0)));
+    noteHtml = `<p class="muted">Hasil pencarian: ${list.length} tagihan.</p>
+      <div class="actions"><button type="button" class="btn small ghost" data-act="inv-back">Kembali ke pembayaran terakhir</button></div>`;
+    listHtml = list.length ? list.map(inv=>invoiceCard(inv,true)).join("")
+      : `<div class="card"><p class="muted">Tidak ada tagihan yang cocok dengan pencarian/saringan ini.</p></div>`;
+  } else {
+    const last = latestPayment();
+    if(last){
+      const list = S.invoices.filter(inv=>inv.studentId===last.studentId);
+      noteHtml = `<p class="muted">Menampilkan siswa dengan pembayaran terakhir: <b>${esc(studentName(last.studentId))}</b> (${esc(fmtDateShort(last.date))}, ${fmtRp(last.amount)} ${esc(last.method)}). Siswa lain dapat dilihat lewat Cari nama siswa atau Saring status di bawah.</p>`;
+      listHtml = list.map(inv=>invoiceCard(inv,true)).join("");
+    } else {
+      noteHtml = `<p class="muted">Belum ada pembayaran tercatat. Gunakan Cari nama siswa atau Saring status di bawah untuk melihat tagihan.</p>`;
+      listHtml = S.invoices.length ? "" : `<div class="card"><p class="muted">Belum ada tagihan. Buat tagihan baru di atas.</p></div>`;
+    }
+  }
+  const picked = S.invStudentId ? S.students.find(s=>s.id===S.invStudentId) : null;
+  const classOpts = S.classes.slice().sort(byName).map(c=>`<option value="${c.id}">${esc(c.name)} (${(c.memberIds||[]).length} siswa)</option>`).join("");
+  return `
+  <h2 class="page-title">Tagihan</h2>
+  <p class="page-sub">Buat tagihan dan catat pembayaran siswa.</p>
+  <form class="card" data-form="create-invoice">
+    <h3>Buat Tagihan Baru</h3>
+    <label>Tagihan untuk</label>
+    <div class="row" role="radiogroup" aria-label="Tagihan untuk">
+      <label style="margin:0; font-weight:600"><input type="radio" name="invMode" value="siswa" ${S.invMode==="siswa"?"checked":""} data-change="inv-mode" style="width:auto"> Satu siswa</label>
+      <label style="margin:0; font-weight:600"><input type="radio" name="invMode" value="kelas" ${S.invMode==="kelas"?"checked":""} data-change="inv-mode" style="width:auto"> Seluruh kelas</label>
+    </div>
+    ${S.invMode === "siswa" ? `
+      <label for="inv-student-search">Siswa</label>
+      ${picked
+        ? `<div class="row"><input value="${esc(picked.name)}${picked.classLabel ? " — "+esc(picked.classLabel) : ""}" readonly aria-label="Siswa terpilih">
+           <button type="button" class="btn small ghost narrow" data-act="inv-student-clear">Ganti</button></div>`
+        : `<input id="inv-student-search" data-input="inv-student-search" placeholder="Ketik nama siswa…" autocomplete="off">
+           <div id="inv-student-results"></div>`}
+    ` : `
+      <label for="inv-class">Kelas</label>
+      <select id="inv-class" name="classId" required>${classOpts || '<option value="">Belum ada kelas</option>'}</select>
+      <p class="hint">Tagihan yang sama akan dibuat untuk setiap anggota kelas ini.</p>
+    `}
+    <label for="inv-title">Judul tagihan</label>
+    <input id="inv-title" name="title" required placeholder="Mis. SPP November 2026">
+    <label for="inv-amount">Jumlah tagihan (Rp)</label>
+    <input id="inv-amount" name="amount" type="number" min="1" step="any" required placeholder="Mis. 250000">
+    <label for="inv-due">Tanggal jatuh tempo (boleh kosong)</label>
+    <input id="inv-due" name="dueDate" type="date">
+    <div class="msg-slot"></div>
+    <button class="btn block" type="submit">Buat Tagihan</button>
+  </form>
+  <div class="card">
+    <h3>Cari &amp; Saring Tagihan</h3>
+    <label for="inv-search">Cari nama siswa</label>
+    <input id="inv-search" data-input="inv-search" placeholder="Ketik nama siswa…" value="${esc(S.invSearch)}" autocomplete="off">
+    <label for="inv-status">Saring status</label>
+    <select id="inv-status" data-change="inv-status">
+      <option value="" ${S.invStatus===""?"selected":""}>Semua status</option>
+      ${["Belum Bayar","Sebagian","Lunas"].map(v=>`<option value="${v}" ${S.invStatus===v?"selected":""}>${v}</option>`).join("")}
+    </select>
+  </div>
+  <h3 class="sect-title">Daftar Tagihan</h3>
+  ${noteHtml}
+  ${listHtml}`;
+}
+
+/* ================= Data Induk (Admin) ================= */
+function toggleForm(key, title, bodyHtml){
+  const open = S.openForm === key;
+  return `<button type="button" class="toggle-head" data-act="toggle-form" data-key="${key}" aria-expanded="${open}">
+      <b>${esc(title)}</b><span class="plus">${open ? "−" : "+"}</span>
+    </button>
+    ${open ? `<div class="toggle-body">${bodyHtml}</div>` : ""}`;
+}
+function editBanner(type){
+  if(!S.editing || S.editing.type !== type) return "";
+  return `<div class="msg note">Sedang mengubah data. <button type="button" class="btn small ghost" data-act="cancel-edit">Batal ubah</button></div>`;
+}
+function mentorFormHtml(){
+  const ed = S.editing && S.editing.type==="mentor" ? S.mentors.find(m=>m.id===S.editing.id) : null;
+  return `<form data-form="save-mentor">
+    ${editBanner("mentor")}
+    <label for="mf-name">Nama mentor</label>
+    <input id="mf-name" name="name" required value="${esc(ed ? ed.name : "")}" placeholder="Nama lengkap mentor">
+    <label for="mf-subject">Mata pelajaran</label>
+    <input id="mf-subject" name="subject" required value="${esc(ed ? ed.subject : "")}" placeholder="Mis. Matematika">
+    <label for="mf-birth">Tanggal lahir ${ed ? "(kosongkan bila tidak diubah)" : "(wajib)"}</label>
+    <input id="mf-birth" name="birthDate" type="date" ${ed ? "" : "required"}>
+    <p class="hint">Tanggal lahir menjadi PIN mentor, jadi tidak ditampilkan di daftar mana pun.${ed ? " Nilai lama tidak ditampilkan demi keamanan PIN." : ""}</p>
+    <label for="mf-phone">Nomor HP/WA mentor</label>
+    <input id="mf-phone" name="phone" inputmode="tel" value="${esc(ed ? ed.phone||"" : "")}" placeholder="Mis. 081234567890">
+    <div class="msg-slot"></div>
+    <button class="btn block" type="submit">${ed ? "Simpan Perubahan" : "Tambah Mentor"}</button>
+  </form>`;
+}
+function studentFormHtml(){
+  const ed = S.editing && S.editing.type==="siswa" ? S.students.find(s=>s.id===S.editing.id) : null;
+  const labels = [...new Set(S.students.map(s=>s.classLabel).filter(Boolean))];
+  return `<form data-form="save-student">
+    ${editBanner("siswa")}
+    <label for="sf-name">Nama siswa</label>
+    <input id="sf-name" name="name" required value="${esc(ed ? ed.name : "")}" placeholder="Nama lengkap siswa">
+    <label for="sf-class">Kelas</label>
+    <input id="sf-class" name="classLabel" list="class-labels" value="${esc(ed ? ed.classLabel||"" : "")}" placeholder="Mis. 9 SMP">
+    <datalist id="class-labels">${labels.map(l=>`<option value="${esc(l)}">`).join("")}</datalist>
+    <label for="sf-parent">Nama orangtua</label>
+    <input id="sf-parent" name="parentName" required value="${esc(ed ? ed.parentName||"" : "")}" placeholder="Nama ayah/ibu/wali">
+    <label for="sf-phone">Nomor HP/WA orangtua ${ed ? "(kosongkan bila tidak diubah)" : "(wajib)"}</label>
+    <input id="sf-phone" name="parentPhone" inputmode="tel" ${ed ? "" : "required"} placeholder="Mis. 081234567890">
+    <p class="hint">Empat digit terakhir nomor ini menjadi PIN orangtua, jadi nomor lengkap tidak ditampilkan di daftar mana pun.${ed ? " Nilai lama tidak ditampilkan demi keamanan PIN." : ""}</p>
+    <label for="sf-relation">Hubungan dengan siswa</label>
+    <select id="sf-relation" name="relation">
+      ${["Ibu","Ayah","Wali","Lainnya"].map(v=>`<option value="${v}" ${ed && ed.relation===v ? "selected" : ""}>${v}</option>`).join("")}
+    </select>
+    <div class="msg-slot"></div>
+    <button class="btn block" type="submit">${ed ? "Simpan Perubahan" : "Tambah Siswa"}</button>
+  </form>`;
+}
+function classFormHtml(){
+  const ed = S.editing && S.editing.type==="kelas" ? S.classes.find(c=>c.id===S.editing.id) : null;
+  const memberSet = new Set(ed ? (ed.memberIds||[]) : []);
+  const mentorOpts = activeMentors().map(m=>`<option value="${m.id}" ${ed && ed.mentorId===m.id ? "selected" : ""}>${esc(m.name)}${m.subject ? " — "+esc(m.subject) : ""}</option>`).join("");
+  const checks = activeStudents().map(st=>`
+    <label class="check-row" data-name="${esc(st.name.toLowerCase())}">
+      <input type="checkbox" name="member" value="${st.id}" ${memberSet.has(st.id) ? "checked" : ""}>
+      <span>${esc(st.name)}${st.classLabel ? " — "+esc(st.classLabel) : ""}</span>
+    </label>`).join("");
+  return `<form data-form="save-class">
+    ${editBanner("kelas")}
+    <label for="cf-name">Nama kelas / program</label>
+    <input id="cf-name" name="name" required value="${esc(ed ? ed.name : "")}" placeholder="Mis. Matematika — 9 SMP">
+    <label for="cf-mentor">Mentor pengajar</label>
+    <select id="cf-mentor" name="mentorId" required>${mentorOpts || '<option value="">Belum ada mentor</option>'}</select>
+    <label for="cf-schedule">Jadwal</label>
+    <input id="cf-schedule" name="schedule" value="${esc(ed ? ed.schedule||"" : "")}" placeholder="Mis. Senin &amp; Rabu 16.00–17.30">
+    <label for="cf-member-search">Anggota siswa</label>
+    <input id="cf-member-search" data-input="member-search" placeholder="Cari nama siswa…" autocomplete="off">
+    <div class="check-list" id="member-list">${checks || '<p class="muted" style="padding:8px 0">Belum ada siswa. Tambah siswa terlebih dahulu.</p>'}</div>
+    <div class="msg-slot"></div>
+    <button class="btn block" type="submit">${ed ? "Simpan Perubahan" : "Tambah Kelas"}</button>
+  </form>`;
+}
+function adminFormHtml(){
+  return `<form data-form="add-admin">
+    <label for="af-name">Nama Admin baru</label>
+    <input id="af-name" name="name" required placeholder="Nama pengelola">
+    <label for="af-pin">PIN Admin baru</label>
+    <input id="af-pin" name="pin" type="password" inputmode="numeric" required minlength="4" placeholder="Minimal 4 angka">
+    <label for="af-pin2">Ulangi PIN</label>
+    <input id="af-pin2" name="pin2" type="password" inputmode="numeric" required minlength="4" placeholder="Ketik ulang PIN yang sama">
+    <div class="msg-slot"></div>
+    <button class="btn block" type="submit">Tambah Admin</button>
+  </form>`;
+}
+function pinStatusChip(ok){
+  return ok ? '<span class="chip ok">PIN aktif</span>' : '<span class="chip bad">PIN belum aktif</span>';
+}
+function viewData(){
+  const mentors = S.mentors.slice().sort(byName);
+  const q = S.studentSearch.trim().toLowerCase();
+  const students = S.students.slice().sort(byName)
+    .filter(s => !q || s.name.toLowerCase().includes(q));
+  const classes = S.classes.slice().sort(byName);
+  const admins = S.admins.slice().sort(byName);
+  const activeAdminCount = admins.filter(a=>a.active!==false).length;
+
+  const mentorList = mentors.length ? mentors.map(m=>`
+    <div class="list-item"><div class="top"><div class="grow">
+      <b class="name">${esc(m.name)}</b>
+      <div class="meta">${esc(m.subject||"")}${m.phone ? " · "+esc(m.phone) : ""}${m.active===false ? " · Nonaktif" : ""}</div>
+    </div>${pinStatusChip(!!mentorPinOf(m))}</div>
+    <div class="actions">
+      <button type="button" class="btn small ghost" data-act="edit" data-type="mentor" data-id="${m.id}">Ubah</button>
+      <button type="button" class="btn small danger" data-act="delete" data-type="mentor" data-id="${m.id}">Hapus</button>
+    </div></div>`).join("")
+    : `<div class="card"><p class="muted">Belum ada mentor. Tambah mentor dengan tombol + di atas.</p></div>`;
+
+  const studentList = students.length ? students.map(s=>`
+    <div class="list-item"><div class="top"><div class="grow">
+      <b class="name">${esc(s.name)}</b>
+      <div class="meta">${esc(s.classLabel||"")} · Orangtua: ${esc(s.parentName||"")}${s.relation ? " ("+esc(s.relation)+")" : ""}${s.active===false ? " · Nonaktif" : ""}</div>
+    </div>${pinStatusChip(!!parentPinOf(s))}</div>
+    <div class="actions">
+      <button type="button" class="btn small ghost" data-act="edit" data-type="siswa" data-id="${s.id}">Ubah</button>
+      <button type="button" class="btn small danger" data-act="delete" data-type="siswa" data-id="${s.id}">Hapus</button>
+    </div></div>`).join("")
+    : `<div class="card"><p class="muted">${q ? "Tidak ada siswa yang cocok dengan pencarian." : "Belum ada siswa. Tambah siswa dengan tombol + di atas."}</p></div>`;
+
+  const classList = classes.length ? classes.map(c=>`
+    <div class="list-item"><div class="top"><div class="grow">
+      <b class="name">${esc(c.name)}</b>
+      <div class="meta">Mentor ${esc(mentorName(c.mentorId))}${c.schedule ? " · "+esc(c.schedule) : ""} · ${(c.memberIds||[]).length} siswa</div>
+    </div></div>
+    <div class="actions">
+      <button type="button" class="btn small ghost" data-act="edit" data-type="kelas" data-id="${c.id}">Ubah</button>
+      <button type="button" class="btn small danger" data-act="delete" data-type="kelas" data-id="${c.id}">Hapus</button>
+    </div></div>`).join("")
+    : `<div class="card"><p class="muted">Belum ada kelas. Tambah kelas dengan tombol + di atas.</p></div>`;
+
+  const adminList = admins.map(a=>{
+    const isSelf = a.id === S.user.id;
+    const isLastActive = a.active!==false && activeAdminCount <= 1;
+    const pinForm = S.pinAction && S.pinAction.adminId === a.id ? `
+      <form data-form="change-pin" data-id="${a.id}" style="margin-top:12px">
+        ${isSelf ? `<label>PIN lama Anda</label><input name="oldPin" type="password" inputmode="numeric" required placeholder="PIN Anda saat ini">` : ""}
+        <label>PIN baru untuk ${esc(a.name)}</label>
+        <input name="newPin" type="password" inputmode="numeric" required minlength="4" placeholder="Minimal 4 angka">
+        <label>Ulangi PIN baru</label>
+        <input name="newPin2" type="password" inputmode="numeric" required minlength="4" placeholder="Ketik ulang PIN baru">
+        <div class="msg-slot"></div>
+        <div class="actions">
+          <button class="btn small" type="submit">Simpan PIN Baru</button>
+          <button type="button" class="btn small ghost" data-act="pin-cancel">Batal</button>
+        </div>
+      </form>` : "";
+    return `<div class="list-item"><div class="top"><div class="grow">
+      <b class="name">${esc(a.name)}${isSelf ? " (Anda)" : ""}</b>
+      <div class="meta">Status: <b>${a.active===false ? "Nonaktif" : "Aktif"}</b></div>
+    </div>${a.active===false ? '<span class="chip bad">Nonaktif</span>' : '<span class="chip ok">Aktif</span>'}</div>
+    <div class="actions">
+      <button type="button" class="btn small ghost" data-act="pin-open" data-id="${a.id}">${isSelf ? "Ganti PIN Saya" : "Ganti PIN"}</button>
+      ${a.active===false
+        ? `<button type="button" class="btn small ghost" data-act="admin-toggle" data-id="${a.id}">Aktifkan</button>`
+        : `<button type="button" class="btn small ghost" data-act="admin-toggle" data-id="${a.id}" ${isLastActive ? "disabled" : ""}>Nonaktifkan</button>`}
+      <button type="button" class="btn small danger" data-act="admin-delete" data-id="${a.id}" ${isLastActive ? "disabled" : ""}>Hapus</button>
+    </div>
+    ${isLastActive ? '<p class="hint">Admin aktif terakhir tidak bisa dinonaktifkan atau dihapus.</p>' : ""}
+    ${pinForm}</div>`;
+  }).join("");
+
+  const mentorPinList = mentors.map(m=>`
+    <div class="pay-row"><span>${esc(m.name)}</span>${pinStatusChip(!!mentorPinOf(m))}</div>`).join("")
+    || '<p class="muted">Belum ada mentor.</p>';
+  const ortuPinList = S.students.slice().sort(byName).map(s=>`
+    <div class="pay-row"><span>${esc(s.name)} — orangtua ${esc(s.parentName||"")}</span>${pinStatusChip(!!parentPinOf(s))}</div>`).join("")
+    || '<p class="muted">Belum ada siswa.</p>';
+
+  return `
+  <h2 class="page-title">Data Induk</h2>
+  <p class="page-sub">Mentor, siswa, kelas, dan PIN.</p>
+
+  <h3 class="sect-title">Mentor</h3>
+  ${toggleForm("mentor", S.editing && S.editing.type==="mentor" ? "Ubah Mentor" : "Tambah Mentor", mentorFormHtml())}
+  ${mentorList}
+
+  <h3 class="sect-title">Siswa</h3>
+  ${toggleForm("siswa", S.editing && S.editing.type==="siswa" ? "Ubah Siswa" : "Tambah Siswa", studentFormHtml())}
+  <div class="card">
+    <label for="student-search" style="margin-top:0">Cari nama siswa</label>
+    <input id="student-search" data-input="student-search" placeholder="Ketik 1–3 huruf nama siswa…" value="${esc(S.studentSearch)}" autocomplete="off">
+  </div>
+  ${studentList}
+
+  <h3 class="sect-title">Kelas</h3>
+  ${toggleForm("kelas", S.editing && S.editing.type==="kelas" ? "Ubah Kelas" : "Tambah Kelas", classFormHtml())}
+  ${classList}
+
+  <h3 class="sect-title">PIN &amp; Admin</h3>
+  ${toggleForm("admin", "Tambah Admin", adminFormHtml())}
+  ${adminList}
+  <div class="card">
+    <h3>Status PIN Mentor</h3>
+    <p class="muted">PIN mentor dibuat otomatis dari datanya. Di sini hanya statusnya yang ditampilkan.</p>
+    ${mentorPinList}
+  </div>
+  <div class="card">
+    <h3>Status PIN Orangtua</h3>
+    <p class="muted">PIN orangtua dibuat otomatis dari nomor yang terdaftar. Di sini hanya statusnya yang ditampilkan.</p>
+    ${ortuPinList}
+  </div>`;
+}
+
+/* ================= Orangtua ================= */
+function currentChild(){
+  return S.students.find(s=>s.id===S.user.childId) || null;
+}
+function childClasses(childId){
+  return S.classes.filter(c => (c.memberIds||[]).includes(childId));
+}
+function childSessions(childId){
+  const ids = new Set(childClasses(childId).map(c=>c.id));
+  return S.sessions.filter(s=>ids.has(s.classId)).sort(sessionSortDesc);
+}
+function attChip(status){
+  if(!status) return '<span class="chip info">Belum dicatat</span>';
+  const cls = status==="Hadir" ? "ok" : status==="Alpa" ? "bad" : "warn";
+  return `<span class="chip ${cls}">${esc(status)}</span>`;
+}
+function viewOrtuBeranda(){
+  const child = currentChild();
+  if(!child) return `<div class="card"><p class="muted">Data anak tidak ditemukan. Hubungi Admin Ruang KITA.</p></div>`;
+  const sessions = childSessions(child.id);
+  const counts = { Hadir:0, Sakit:0, Izin:0, Alpa:0 };
+  for(const s of sessions){
+    const st = (s.studentAttendance||{})[child.id];
+    if(st && counts[st] !== undefined) counts[st]++;
+  }
+  const myInvoices = S.invoices.filter(inv=>inv.studentId===child.id);
+  const tunggakan = myInvoices.reduce((t,inv)=>t+invoiceRemaining(inv),0);
+  const lastReport = sessions.find(s=>reportFilled(s));
+  return `
+  <h2 class="page-title">Beranda</h2>
+  <p class="page-sub">${esc(fmtDateLong(todayYMD()))}</p>
+  ${childSwitcherHtml()}
+  <div class="card">
+    <h3>${esc(child.name)}</h3>
+    <p class="muted">${esc(child.classLabel||"")}${childClasses(child.id).length ? " · " + childClasses(child.id).map(c=>esc(c.name)).join(", ") : ""}</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">${counts.Hadir}</div><div class="lbl">Kehadiran tercatat (Hadir)</div>
+      <button type="button" class="btn small ghost" data-act="tab" data-tab="kehadiran">Lihat kehadiran</button></div>
+    <div class="stat"><div class="num red">${fmtRp(tunggakan)}</div><div class="lbl">Sisa tagihan belum lunas</div>
+      <button type="button" class="btn small ghost" data-act="tab" data-tab="tagihan">Lihat tagihan</button></div>
+  </div>
+  <h3 class="sect-title">Laporan Terakhir</h3>
+  ${lastReport ? reportCard(lastReport, child) : `<div class="card"><p class="muted">Belum ada laporan pertemuan untuk ${esc(child.name)}.</p></div>`}`;
+}
+function reportCard(sess, child){
+  const rep = sess.report || {};
+  const score = (rep.scores||{})[child.id];
+  const note = (rep.notes||{})[child.id];
+  const line = (label, val) => val ? `<p style="margin-top:7px"><b>${label}:</b> ${esc(val)}</p>` : "";
+  return `<div class="list-item">
+    <div class="top"><div class="grow">
+      <b class="name">${esc(className(sess.classId))}</b>
+      <div class="meta">${esc(fmtDateLong(sess.date))} · Mentor ${esc(mentorName(sess.mentorId))}</div>
+    </div>${attChip((sess.studentAttendance||{})[child.id])}</div>
+    ${line("Materi", rep.material)}
+    ${line("Capaian", rep.achievement)}
+    ${line("PR", rep.homework)}
+    ${line("Kendala", rep.obstacles)}
+    ${line("Catatan untuk orangtua", rep.parentNote)}
+    ${score !== undefined && score !== "" ? `<p style="margin-top:7px"><b>Nilai ${esc(child.name)}:</b> ${esc(score)}</p>` : ""}
+    ${note ? `<p style="margin-top:7px"><b>Catatan untuk ${esc(child.name)}:</b> ${esc(note)}</p>` : ""}
+  </div>`;
+}
+function viewOrtuKehadiran(){
+  const child = currentChild();
+  if(!child) return `<div class="card"><p class="muted">Data anak tidak ditemukan.</p></div>`;
+  const sessions = childSessions(child.id);
+  const items = sessions.length ? sessions.map(s=>`
+    <div class="list-item"><div class="top"><div class="grow">
+      <b class="name">${esc(className(s.classId))}</b>
+      <div class="meta">${esc(fmtDateLong(s.date))} · ${esc(s.startTime||"")}–${esc(s.endTime||"")} · Mentor ${esc(mentorName(s.mentorId))}</div>
+    </div>${attChip((s.studentAttendance||{})[child.id])}</div></div>`).join("")
+    : `<div class="card"><p class="muted">Belum ada pertemuan tercatat untuk ${esc(child.name)}.</p></div>`;
+  return `
+  <h2 class="page-title">Kehadiran</h2>
+  <p class="page-sub">Kehadiran ${esc(child.name)} di setiap pertemuan.</p>
+  ${childSwitcherHtml()}
+  ${items}`;
+}
+function viewOrtuLaporan(){
+  const child = currentChild();
+  if(!child) return `<div class="card"><p class="muted">Data anak tidak ditemukan.</p></div>`;
+  const sessions = childSessions(child.id).filter(s=>reportFilled(s));
+  const items = sessions.length ? sessions.map(s=>reportCard(s, child)).join("")
+    : `<div class="card"><p class="muted">Belum ada laporan pertemuan untuk ${esc(child.name)}.</p></div>`;
+  return `
+  <h2 class="page-title">Laporan Pertemuan</h2>
+  <p class="page-sub">Laporan mentor untuk ${esc(child.name)}.</p>
+  ${childSwitcherHtml()}
+  ${items}`;
+}
+function viewOrtuTagihan(){
+  const child = currentChild();
+  if(!child) return `<div class="card"><p class="muted">Data anak tidak ditemukan.</p></div>`;
+  const list = S.invoices.filter(inv=>inv.studentId===child.id)
+    .sort((a,b)=>String(b.createdAt && b.createdAt.seconds || 0).localeCompare(String(a.createdAt && a.createdAt.seconds || 0)));
+  const items = list.length ? list.map(inv=>invoiceCard(inv,false)).join("")
+    : `<div class="card"><p class="muted">Belum ada tagihan untuk ${esc(child.name)}.</p></div>`;
+  return `
+  <h2 class="page-title">Tagihan</h2>
+  <p class="page-sub">Tagihan dan pembayaran ${esc(child.name)}.</p>
+  ${childSwitcherHtml()}
+  ${items}`;
+}
+
+/* ================= Penanganan formulir data ================= */
+async function handleSaveMentor(form){
+  const fd = new FormData(form);
+  const ed = S.editing && S.editing.type==="mentor" ? S.mentors.find(m=>m.id===S.editing.id) : null;
+  const name = String(fd.get("name")||"").trim();
+  const subject = String(fd.get("subject")||"").trim();
+  const birthInput = String(fd.get("birthDate")||"");
+  const phone = String(fd.get("phone")||"").trim();
+  if(!name || !subject) return formMsg(form, "Nama dan mata pelajaran wajib diisi.");
+  if(!ed && !birthInput) return formMsg(form, "Tanggal lahir wajib diisi karena menjadi PIN mentor.");
+  await guard(async () => {
+    if(ed){
+      const data = { name, subject, phone };
+      if(birthInput) data.birthDate = birthInput;
+      await updateDoc(doc(db,"mentors",ed.id), data);
+      toast("Data mentor diperbarui.");
+    } else {
+      await addDoc(collection(db,"mentors"), {
+        name, subject, birthDate: birthInput, phone, active: true, createdAt: serverTimestamp()
+      });
+      toast("Mentor ditambahkan.");
+    }
+    S.editing = null; S.openForm = "";
+    await refresh(["mentors"]);
+    renderApp();
+  });
+}
+async function handleSaveStudent(form){
+  const fd = new FormData(form);
+  const ed = S.editing && S.editing.type==="siswa" ? S.students.find(s=>s.id===S.editing.id) : null;
+  const name = String(fd.get("name")||"").trim();
+  const classLabel = String(fd.get("classLabel")||"").trim();
+  const parentName = String(fd.get("parentName")||"").trim();
+  const phoneInput = String(fd.get("parentPhone")||"").trim();
+  const relation = String(fd.get("relation")||"Ibu");
+  if(!name || !parentName) return formMsg(form, "Nama siswa dan nama orangtua wajib diisi.");
+  if(!ed && normalizePhone(phoneInput).length < 9) return formMsg(form, "Nomor HP/WA orangtua wajib diisi dengan benar karena menjadi PIN orangtua.");
+  if(ed && phoneInput && normalizePhone(phoneInput).length < 9) return formMsg(form, "Nomor HP/WA orangtua yang baru tidak valid.");
+  await guard(async () => {
+    if(ed){
+      const data = { name, classLabel, parentName, relation };
+      if(phoneInput) data.parentPhone = phoneInput;
+      await updateDoc(doc(db,"students",ed.id), data);
+      toast("Data siswa diperbarui.");
+    } else {
+      await addDoc(collection(db,"students"), {
+        name, classLabel, parentName, parentPhone: phoneInput, relation,
+        active: true, createdAt: serverTimestamp()
+      });
+      toast("Siswa ditambahkan.");
+    }
+    S.editing = null; S.openForm = "";
+    await refresh(["students"]);
+    renderApp();
+  });
+}
+async function handleSaveClass(form){
+  const fd = new FormData(form);
+  const ed = S.editing && S.editing.type==="kelas" ? S.classes.find(c=>c.id===S.editing.id) : null;
+  const name = String(fd.get("name")||"").trim();
+  const mentorId = String(fd.get("mentorId")||"");
+  const schedule = String(fd.get("schedule")||"").trim();
+  const memberIds = fd.getAll("member").map(String);
+  if(!name) return formMsg(form, "Nama kelas wajib diisi.");
+  if(!mentorId) return formMsg(form, "Pilih mentor pengajar terlebih dahulu.");
+  await guard(async () => {
+    if(ed){
+      await updateDoc(doc(db,"classes",ed.id), { name, mentorId, schedule, memberIds });
+      toast("Data kelas diperbarui.");
+    } else {
+      await addDoc(collection(db,"classes"), {
+        name, mentorId, schedule, memberIds, createdAt: serverTimestamp()
+      });
+      toast("Kelas ditambahkan.");
+    }
+    S.editing = null; S.openForm = "";
+    await refresh(["classes"]);
+    renderApp();
+  });
+}
+async function handleAddAdmin(form){
+  const fd = new FormData(form);
+  const name = String(fd.get("name")||"").trim();
+  const pin = String(fd.get("pin")||"");
+  const pin2 = String(fd.get("pin2")||"");
+  if(!name) return formMsg(form, "Nama Admin wajib diisi.");
+  if(pin.length < 4) return formMsg(form, "PIN minimal 4 angka.");
+  if(pin !== pin2) return formMsg(form, "PIN dan ulangannya tidak sama. Periksa lagi.");
+  await guard(async () => {
+    const salt = randSalt();
+    const pinHash = await sha256Hex(salt + ":" + pin);
+    await addDoc(collection(db,"admins"), {
+      name, pinHash, salt, active: true, createdAt: serverTimestamp()
+    });
+    S.openForm = "";
+    await refresh(["admins"]);
+    toast("Admin " + name + " ditambahkan.");
+    renderApp();
+  });
+}
+async function handleChangePin(form){
+  const target = S.admins.find(a=>a.id===form.dataset.id);
+  if(!target) return;
+  const fd = new FormData(form);
+  const newPin = String(fd.get("newPin")||"");
+  const newPin2 = String(fd.get("newPin2")||"");
+  if(target.id === S.user.id){
+    const oldHash = await sha256Hex(target.salt + ":" + String(fd.get("oldPin")||""));
+    if(oldHash !== target.pinHash) return formMsg(form, "PIN lama Anda salah.");
+  }
+  if(newPin.length < 4) return formMsg(form, "PIN baru minimal 4 angka.");
+  if(newPin !== newPin2) return formMsg(form, "PIN baru dan ulangannya tidak sama. Periksa lagi.");
+  await guard(async () => {
+    const salt = randSalt();
+    const pinHash = await sha256Hex(salt + ":" + newPin);
+    await updateDoc(doc(db,"admins",target.id), { pinHash, salt });
+    S.pinAction = null;
+    await refresh(["admins"]);
+    toast("PIN " + target.name + " berhasil diganti.");
+    renderApp();
+  });
+}
+async function handleCreateSession(form){
+  const fd = new FormData(form);
+  const classId = String(fd.get("classId")||"");
+  const cls = S.classes.find(c=>c.id===classId);
+  const date = String(fd.get("date")||"");
+  const startTime = String(fd.get("startTime")||"");
+  const endTime = String(fd.get("endTime")||"");
+  const topic = String(fd.get("topic")||"").trim();
+  if(!cls) return formMsg(form, "Pilih kelas terlebih dahulu.");
+  if(!date || !startTime || !endTime) return formMsg(form, "Tanggal dan jam pertemuan wajib diisi.");
+  if(endTime <= startTime) return formMsg(form, "Jam selesai harus setelah jam mulai.");
+  await guard(async () => {
+    const ref = await addDoc(collection(db,"sessions"), {
+      classId, date, startTime, endTime, topic,
+      mentorId: cls.mentorId, substituteMentorId: "", mentorStatus: "Hadir",
+      studentAttendance: {},
+      report: { material:"", achievement:"", homework:"", obstacles:"", parentNote:"", scores:{}, notes:{} },
+      locked: false, createdAt: serverTimestamp()
+    });
+    await refresh(["sessions"]);
+    S.openSessionId = ref.id;
+    toast("Pertemuan dibuat. Silakan isi absensi dan laporannya.");
+    renderApp();
+    window.scrollTo(0,0);
+  });
+}
+async function handleCreateInvoice(form){
+  const fd = new FormData(form);
+  const title = String(fd.get("title")||"").trim();
+  const amount = Number(fd.get("amount"));
+  const dueDate = String(fd.get("dueDate")||"");
+  if(!title) return formMsg(form, "Judul tagihan wajib diisi.");
+  if(!(amount > 0)) return formMsg(form, "Jumlah tagihan harus lebih dari 0.");
+  let studentIds = [];
+  if(S.invMode === "siswa"){
+    if(!S.invStudentId) return formMsg(form, "Pilih siswa terlebih dahulu dengan mencari namanya.");
+    studentIds = [S.invStudentId];
+  } else {
+    const cls = S.classes.find(c=>c.id===String(fd.get("classId")||""));
+    if(!cls) return formMsg(form, "Pilih kelas terlebih dahulu.");
+    studentIds = (cls.memberIds||[]).filter(id=>S.students.some(s=>s.id===id && s.active!==false));
+    if(!studentIds.length) return formMsg(form, "Kelas ini belum punya anggota siswa aktif.");
+  }
+  await guard(async () => {
+    for(const studentId of studentIds){
+      await addDoc(collection(db,"invoices"), {
+        studentId, title, amount, dueDate, createdAt: serverTimestamp()
+      });
+    }
+    await refresh(["invoices"]);
+    toast(studentIds.length > 1
+      ? "Tagihan dibuat untuk " + studentIds.length + " siswa."
+      : "Tagihan dibuat untuk " + studentName(studentIds[0]) + ".");
+    S.invSearch = studentName(studentIds[0]);
+    S.invStatus = "";
+    S.invStudentId = "";
+    renderApp();
+  });
+}
+async function handleRecordPayment(form){
+  const inv = S.invoices.find(i=>i.id===form.dataset.id);
+  if(!inv) return;
+  const fd = new FormData(form);
+  const amount = Number(fd.get("amount"));
+  const method = String(fd.get("method")||"Tunai");
+  const date = String(fd.get("date")||todayYMD());
+  const note = String(fd.get("note")||"").trim();
+  const rem = invoiceRemaining(inv);
+  if(!(amount > 0)) return formMsg(form, "Jumlah bayar harus lebih dari 0.");
+  if(amount > rem) return formMsg(form, "Jumlah bayar melebihi sisa tagihan (" + fmtRp(rem) + ").");
+  await guard(async () => {
+    await addDoc(collection(db,"payments"), {
+      invoiceId: inv.id, studentId: inv.studentId, amount, method, note, date,
+      createdAt: serverTimestamp()
+    });
+    await refresh(["payments"]);
+    S.payOpenId = ""; S.invSearch = ""; S.invStatus = "";
+    toast("Pembayaran " + fmtRp(amount) + " untuk " + studentName(inv.studentId) + " tercatat.");
+    renderApp();
+  });
+}
+
+/* ================= Peristiwa ================= */
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const act = el.dataset.act;
+  if(act === "role"){
+    S.role = el.dataset.role;
+    renderWelcome();
+  }
+  else if(act === "logout"){ logout(); }
+  else if(act === "tab"){
+    S.tab = el.dataset.tab;
+    if(S.tab !== "pertemuan") S.openSessionId = "";
+    renderApp();
+    window.scrollTo(0,0);
+  }
+  else if(act === "switch-child"){
+    S.user.childId = el.dataset.id;
+    renderApp();
+  }
+  else if(act === "toggle-form"){
+    const key = el.dataset.key;
+    const wasOpen = S.openForm === key;
+    S.openForm = wasOpen ? "" : key;
+    if(wasOpen && S.editing) S.editing = null;
+    renderApp();
+    if(!wasOpen){
+      const first = document.querySelector(".toggle-body input, .toggle-body select, .toggle-body textarea");
+      if(first) first.focus();
+    }
+  }
+  else if(act === "edit"){
+    S.editing = { type: el.dataset.type, id: el.dataset.id };
+    S.openForm = el.dataset.type;
+    renderApp();
+    const head = document.querySelector(".toggle-head");
+    if(head) head.scrollIntoView({ behavior:"smooth", block:"start" });
+    const first = document.querySelector(".toggle-body input, .toggle-body select");
+    if(first) first.focus();
+  }
+  else if(act === "cancel-edit"){
+    S.editing = null; S.openForm = "";
+    renderApp();
+  }
+  else if(act === "delete"){
+    const type = el.dataset.type, id = el.dataset.id;
+    const collName = type==="mentor" ? "mentors" : type==="siswa" ? "students" : "classes";
+    const label = type==="mentor" ? "mentor " + mentorName(id)
+      : type==="siswa" ? "siswa " + studentName(id) : "kelas " + className(id);
+    if(!confirm("Hapus " + label + "? Data yang sudah terhapus tidak bisa dikembalikan.")) return;
+    await guard(async () => {
+      await deleteDoc(doc(db, collName, id));
+      if(S.editing && S.editing.id === id){ S.editing = null; S.openForm = ""; }
+      await refresh([collName]);
+      toast("Data dihapus.");
+      renderApp();
+    });
+  }
+  else if(act === "open-session"){
+    S.openSessionId = el.dataset.id;
+    S.tab = "pertemuan";
+    renderApp();
+    window.scrollTo(0,0);
+  }
+  else if(act === "close-session"){
+    S.openSessionId = "";
+    renderApp();
+  }
+  else if(act === "sessions-old"){ S.showOldSessions = true; renderApp(); }
+  else if(act === "sessions-recent"){ S.showOldSessions = false; renderApp(); }
+  else if(act === "all-present"){
+    document.querySelectorAll('select[name^="att-"]').forEach(sel => { sel.value = "Hadir"; });
+    toast("Semua siswa ditandai Hadir. Jangan lupa Simpan.");
+  }
+  else if(act === "lock-session"){
+    const form = document.querySelector('form[data-form="session-detail"]');
+    if(form && confirm("Simpan lalu kunci pertemuan ini? Setelah dikunci, isinya hanya bisa dilihat (Admin bisa membuka kunci kembali).")){
+      await saveSessionFromForm(form, true);
+    }
+  }
+  else if(act === "unlock-session"){
+    if(!confirm("Buka kunci pertemuan ini agar bisa diubah lagi?")) return;
+    await guard(async () => {
+      await updateDoc(doc(db,"sessions",el.dataset.id), { locked:false });
+      await refresh(["sessions"]);
+      toast("Kunci pertemuan dibuka.");
+      renderApp();
+    });
+  }
+  else if(act === "inv-back"){
+    S.invSearch = ""; S.invStatus = "";
+    renderApp();
+  }
+  else if(act === "inv-student-clear"){
+    S.invStudentId = "";
+    renderApp();
+    const inp = document.getElementById("inv-student-search");
+    if(inp) inp.focus();
+  }
+  else if(act === "inv-student-pick"){
+    S.invStudentId = el.dataset.id;
+    renderApp();
+  }
+  else if(act === "pay-open"){
+    S.payOpenId = el.dataset.id;
+    renderApp();
+    const inp = document.getElementById("pay-amount-" + el.dataset.id);
+    if(inp){ inp.focus(); inp.select(); }
+  }
+  else if(act === "pay-close"){ S.payOpenId = ""; renderApp(); }
+  else if(act === "pay-full"){
+    const form = el.closest("form");
+    const inp = form && form.querySelector('input[name="amount"]');
+    if(inp){ inp.value = el.dataset.amount; inp.focus(); }
+  }
+  else if(act === "pin-open"){
+    S.pinAction = { adminId: el.dataset.id };
+    renderApp();
+  }
+  else if(act === "pin-cancel"){ S.pinAction = null; renderApp(); }
+  else if(act === "admin-toggle"){
+    const target = S.admins.find(a=>a.id===el.dataset.id);
+    if(!target) return;
+    const turningOff = target.active !== false;
+    if(turningOff && activeAdmins().length <= 1){
+      toast("Admin aktif terakhir tidak bisa dinonaktifkan.");
+      return;
+    }
+    if(!confirm((turningOff ? "Nonaktifkan" : "Aktifkan") + " Admin " + target.name + "?")) return;
+    await guard(async () => {
+      await updateDoc(doc(db,"admins",target.id), { active: !turningOff });
+      await refresh(["admins"]);
+      toast("Admin " + target.name + (turningOff ? " dinonaktifkan." : " diaktifkan."));
+      renderApp();
+    });
+  }
+  else if(act === "admin-delete"){
+    const target = S.admins.find(a=>a.id===el.dataset.id);
+    if(!target) return;
+    if(target.active !== false && activeAdmins().length <= 1){
+      toast("Admin aktif terakhir tidak bisa dihapus.");
+      return;
+    }
+    if(!confirm("Hapus Admin " + target.name + "? Tindakan ini tidak bisa dibatalkan.")) return;
+    await guard(async () => {
+      await deleteDoc(doc(db,"admins",target.id));
+      await refresh(["admins"]);
+      toast("Admin " + target.name + " dihapus.");
+      renderApp();
+    });
+  }
+});
+
+document.addEventListener("submit", async (e) => {
+  const form = e.target.closest("form[data-form]");
+  if(!form) return;
+  e.preventDefault();
+  const kind = form.dataset.form;
+  if(kind === "first-admin") await handleFirstAdmin(form);
+  else if(kind === "login-admin") await handleLoginAdmin(form);
+  else if(kind === "login-mentor") await handleLoginMentor(form);
+  else if(kind === "login-ortu") await handleLoginOrtu(form);
+  else if(kind === "save-mentor") await handleSaveMentor(form);
+  else if(kind === "save-student") await handleSaveStudent(form);
+  else if(kind === "save-class") await handleSaveClass(form);
+  else if(kind === "add-admin") await handleAddAdmin(form);
+  else if(kind === "change-pin") await handleChangePin(form);
+  else if(kind === "create-session") await handleCreateSession(form);
+  else if(kind === "session-detail") await saveSessionFromForm(form, false);
+  else if(kind === "create-invoice") await handleCreateInvoice(form);
+  else if(kind === "record-payment") await handleRecordPayment(form);
+});
+
+document.addEventListener("input", (e) => {
+  const el = e.target.closest("[data-input]");
+  if(!el) return;
+  const kind = el.dataset.input;
+  if(kind === "student-search"){
+    S.studentSearch = el.value;
+    const pos = el.selectionStart;
+    renderApp();
+    const inp = document.getElementById("student-search");
+    if(inp){ inp.focus(); inp.setSelectionRange(pos, pos); }
+  }
+  else if(kind === "inv-search"){
+    S.invSearch = el.value;
+    const pos = el.selectionStart;
+    renderApp();
+    const inp = document.getElementById("inv-search");
+    if(inp){ inp.focus(); inp.setSelectionRange(pos, pos); }
+  }
+  else if(kind === "inv-student-search"){
+    const q = el.value.trim().toLowerCase();
+    const box = document.getElementById("inv-student-results");
+    if(!box) return;
+    if(!q){ box.innerHTML = ""; return; }
+    const hits = activeStudents().filter(s=>s.name.toLowerCase().includes(q)).slice(0,8);
+    box.innerHTML = hits.length
+      ? `<div class="pick-list">${hits.map(s=>`<button type="button" data-act="inv-student-pick" data-id="${s.id}">${esc(s.name)}${s.classLabel ? " — "+esc(s.classLabel) : ""}</button>`).join("")}</div>`
+      : `<p class="hint">Tidak ada siswa dengan nama itu.</p>`;
+  }
+  else if(kind === "member-search"){
+    const q = el.value.trim().toLowerCase();
+    document.querySelectorAll("#member-list .check-row").forEach(row => {
+      row.style.display = !q || row.dataset.name.includes(q) ? "" : "none";
+    });
+  }
+});
+
+document.addEventListener("change", (e) => {
+  const el = e.target.closest("[data-change]");
+  if(!el) return;
+  const kind = el.dataset.change;
+  if(kind === "inv-status"){
+    S.invStatus = el.value;
+    renderApp();
+  }
+  else if(kind === "inv-mode"){
+    S.invMode = el.value;
+    renderApp();
+  }
+  else if(kind === "mentor-status"){
+    const wrap = document.getElementById("substitute-wrap");
+    if(wrap) wrap.style.display = el.value === "Digantikan" ? "block" : "none";
+  }
+});
+
+/* ================= Mulai ================= */
+(async function init(){
+  renderWelcome();
+  try{
+    await loadLoginData();
+    S.loaded = true;
+    S.loadError = "";
+  }catch(err){
+    console.error(err);
+    S.loaded = false;
+    S.loadError = dbErrorText(err);
+  }
+  if(!S.user) renderWelcome();
+})();
+</script>
+</body>
+</html>
